@@ -6,8 +6,8 @@ import CoreNFC
  * Please read the Capacitor iOS Plugin Development Guide
  * here: https://capacitorjs.com/docs/plugins/ios
  */
-@objc(NfcScannerPlugin)
-public class NfcScannerPlugin: CAPPlugin, NFCTagReaderSessionDelegate {
+@objc(NfcToolsPlugin)
+public class NfcToolsPlugin: CAPPlugin, NFCTagReaderSessionDelegate {
     private var tagSession: NFCTagReaderSession?
     private var isScanning = false
 

@@ -6,8 +6,8 @@ import CoreNFC
  * Please read the Capacitor iOS Plugin Development Guide
  * here: https://capacitorjs.com/docs/plugins/ios
  */
-@objc(NfcScannerPlugin)
-public class NfcScannerPlugin: CAPPlugin, NFCNDEFReaderSessionDelegate {
+@objc(NfcToolsPlugin)
+public class NfcToolsPlugin: CAPPlugin, NFCNDEFReaderSessionDelegate {
     private var nfcSession: NFCNDEFReaderSession?
     private var isScanning = false
 
@@ -63,12 +63,12 @@ public class NfcScannerPlugin: CAPPlugin, NFCNDEFReaderSessionDelegate {
         isScanning = false
     }
 
-    // public let identifier = "NfcScannerPlugin"
-    // public let jsName = "NfcScanner"
+    // public let identifier = "NfcToolsPlugin"
+    // public let jsName = "NfcTools"
     // public let pluginMethods: [CAPPluginMethod] = [
     //     CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
     // ]
-    // private let implementation = NfcScanner()
+    // private let implementation = NfcTools()
 
     // @objc func echo(_ call: CAPPluginCall) {
     //     let value = call.getString("value") ?? ""

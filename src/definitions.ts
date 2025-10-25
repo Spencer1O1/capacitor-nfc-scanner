@@ -7,7 +7,7 @@ export interface NfcTagInfo {
   }[];
 }
 
-export interface NfcScannerPlugin {
+export interface NfcToolsPlugin {
   startScan(): Promise<void>;
   stopScan(): Promise<void>;
   addListener(eventName: 'onTagScanned', listenerFunc: (info: NfcTagInfo) => void): Promise<{ remove: () => void }>;

@@ -4,7 +4,7 @@ export default {
     {
       file: 'dist/plugin.js',
       format: 'iife',
-      name: 'capacitorNfcScanner',
+      name: 'capacitorNfcTools',
       globals: {
         '@capacitor/core': 'capacitorExports',
       },

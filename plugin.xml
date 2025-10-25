@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
-        id="capacitor-nfc-scanner"
+        id="capacitor-nfc-tools"
         version="1.0.0">
-  <name>NfcScanner</name>
+  <name>NfcTools</name>
 
   <platform name="android">
-    <source-file src="android/src/main/java/NfcScanner.java" />
-    <source-file src="android/src/main/java/NfcScannerPlugin.java" />
+    <source-file src="android/src/main/java/NfcTools.java" />
+    <source-file src="android/src/main/java/NfcToolsPlugin.java" />
   </platform>
 
   <platform name="ios">
-    <source-file src="ios/Sources/NfcScannerPlugin/NfcScannerPlugin.swift" />
+    <source-file src="ios/Sources/NfcToolsPlugin/NfcToolsPlugin.swift" />
   </platform>
 
   <author>Spencer Liam Smith</author>
   <license>MIT</license>
-  <homepage>https://github.com/Spencer1O1/capacitor-nfc-scanner#readme</homepage>
+  <homepage>https://github.com/Spencer1O1/capacitor-nfc-tools#readme</homepage>
 </plugin>

@@ -1,11 +1,11 @@
-# nfc-scanner
+# nfc-tools
 
 A plugin to scan NFC tags
 
 ## Install
 
 ```bash
-npm install nfc-scanner
+npm install capacitor-nfc-tools
 npx cap sync
 ```
 
@@ -22,10 +22,10 @@ In Xcode:
 
 <docgen-index>
 
-- [`startScan()`](#startscan)
-- [`stopScan()`](#stopscan)
-- [`addListener('onTagScanned', ...)`](#addlistenerontagscanned-)
-- [Interfaces](#interfaces)
+* [`startScan()`](#startscan)
+* [`stopScan()`](#stopscan)
+* [`addListener('onTagScanned', ...)`](#addlistenerontagscanned-)
+* [Interfaces](#interfaces)
 
 </docgen-index>
 
@@ -38,7 +38,8 @@ In Xcode:
 startScan() => Promise<void>
 ```
 
----
+--------------------
+
 
 ### stopScan()
 
@@ -46,7 +47,8 @@ startScan() => Promise<void>
 stopScan() => Promise<void>
 ```
 
----
+--------------------
+
 
 ### addListener('onTagScanned', ...)
 
@@ -61,9 +63,11 @@ addListener(eventName: 'onTagScanned', listenerFunc: (info: NfcTagInfo) => void)
 
 **Returns:** <code>Promise&lt;{ remove: () =&gt; void; }&gt;</code>
 
----
+--------------------
+
 
 ### Interfaces
+
 
 #### NfcTagInfo
 

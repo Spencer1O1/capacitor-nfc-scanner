@@ -1,5 +1,5 @@
 import { registerPlugin } from '@capacitor/core';
-import type { NfcScannerPlugin } from './definitions';
+import type { NfcToolsPlugin } from './definitions';
 
 export * from './definitions';
-export const NfcScanner = registerPlugin<NfcScannerPlugin>('NfcScanner');
+export const NfcTools = registerPlugin<NfcToolsPlugin>('NfcTools');

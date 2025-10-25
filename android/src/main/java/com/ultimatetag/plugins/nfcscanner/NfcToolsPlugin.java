@@ -1,4 +1,4 @@
-package com.ultimatetag.plugins.nfcscanner;
+package com.ultimatetag.plugins.nfctools;
 
 import android.app.PendingIntent;
 import android.content.Intent;
@@ -6,11 +6,6 @@ import android.content.IntentFilter;
 import android.nfc.NfcAdapter;
 import android.nfc.Tag;
 import android.nfc.tech.Ndef;
-import android.nfc.NdefMessage;
-import android.nfc.NdefRecord;
-
-import org.json.JSONArray;
-import java.nio.charset.Charset;
 
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -18,8 +13,10 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.JSObject;
 
-@CapacitorPlugin(name = "NfcScanner")
-public class NfcScannerPlugin extends Plugin {
+import org.json.JSONArray;
+
+@CapacitorPlugin(name = "NfcTools")
+public class NfcToolsPlugin extends Plugin {
 
     private NfcAdapter nfcAdapter;
     private boolean isScanning = false;
@@ -43,14 +40,38 @@ public class NfcScannerPlugin extends Plugin {
 
     @PluginMethod
     public void stopScan(PluginCall call) {
-        // if (nfcAdapter == null || !nfcAdapter.isEnabled()) {
-        //     call.reject("NFC is not available or not enabled");
-        //     return;
-        // }
-
         disableForegroundDispatch();
         isScanning = false;
         call.resolve();
+    }
+
+    @PluginMethod
+    public void writeTag(PluginCall call) {
+        String text = call.getString("text");
+        if (text == null || text.isEmpty()) {
+            call.reject("Text is required");
+            return;
+        }
+
+        Intent intent = getActivity().getIntent();
+        Tag tag = intent.getParcelableExtra(NfcAdapter.EXTRA_TAG);
+        if (tag == null) {
+            call.reject("No tag found");
+            return;
+        }
+
+        Ndef ndef = Ndef.get(tag);
+        if (ndef == null) {
+            call.reject("Tag does not support NDEF");
+            return;
+        }
+
+        boolean success = NfcTools.writeNdef(ndef, text);
+        if (success) {
+            call.resolve();
+        } else {
+            call.reject("Failed to write to tag");
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -77,48 +98,17 @@ public class NfcScannerPlugin extends Plugin {
                 JSObject result = new JSObject();
 
                 // Get tag ID
-                String tagId = NfcScanner.bytesToHex(tag.getId());
+                String tagId = NfcTools.bytesToHex(tag.getId());
                 result.put("id", tagId);
 
                 // Try to read NDEF records
                 Ndef ndef = Ndef.get(tag);
                 if (ndef != null) {
-                    try {
-                        ndef.connect();
-                        NdefMessage message = ndef.getNdefMessage();
-                        if (message != null) {
-                            JSONArray recordsArray = new JSONArray();
-                            for (NdefRecord record : message.getRecords()) {
-                                JSObject recordObj = new JSObject();
-
-                                String type = new String(record.getType(), Charset.forName("UTF-8"));
-                                String id = new String(record.getId(), Charset.forName("UTF-8"));
-                                String payload = new String(record.getPayload(), Charset.forName("UTF-8"));
-
-                                recordObj.put("type", type);
-                                recordObj.put("id", id);
-                                recordObj.put("payload", payload);
-
-                                recordsArray.put(recordObj);
-                            }
-                            result.put("ndefRecords", recordsArray);
-                        }
-                        ndef.close();
-                    } catch (Exception e) {
-                        result.put("error", "Failed to read NDEF: " + e.getMessage());
-                    }
+                    JSONArray recordsArray = NfcTools.parseNdef(ndef);
+                    result.put("ndefRecords", recordsArray);
                 }
                 notifyListeners("onTagScanned", result);
             }
         }
     }
-
-    // @PluginMethod
-    // public void echo(PluginCall call) {
-    //     String value = call.getString("value");
-
-    //     JSObject ret = new JSObject();
-    //     ret.put("value", implementation.echo(value));
-    //     call.resolve(ret);
-    // }
 }
