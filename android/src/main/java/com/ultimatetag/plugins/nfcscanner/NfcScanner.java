@@ -1,11 +1,17 @@
 package com.ultimatetag.plugins.nfcscanner;
 
-import com.getcapacitor.Logger;
+import android.nfc.NfcAdapter;
+import android.nfc.Tag;
+import android.nfc.tech.Ndef;
+import android.content.Intent;
 
 public class NfcScanner {
 
-    public String echo(String value) {
-        Logger.info("Echo", value);
-        return value;
+    public static String bytesToHex(byte[] bytes) {
+        StringBuilder sb = new StringBuilder();
+        for (byte b : bytes) {
+            sb.append(String.format("%02X", b));
+        }
+        return sb.toString();
     }
 }

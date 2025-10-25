@@ -1,5 +1,5 @@
 {
-  "name": "nfc-scanner",
+  "name": "capacitor-nfc-scanner",
   "version": "0.0.1",
   "description": "A plugin to scan NFC tags",
   "main": "dist/plugin.cjs.js",
@@ -19,10 +19,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Spencer1O1/nfc-scanner.git"
+    "url": "git+https://github.com/Spencer1O1/capacitor-nfc-scanner.git"
   },
   "bugs": {
-    "url": "https://github.com/Spencer1O1/nfc-scanner/issues"
+    "url": "https://github.com/Spencer1O1/capacitor-nfc-scanner/issues"
   },
   "keywords": [
     "capacitor",
@@ -76,5 +76,17 @@
     "android": {
       "src": "android"
     }
-  }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/plugin.cjs.js"
+    }
+  },
+  "engines": {
+    "node": ">=16",
+    "npm": ">=7"
+  },
+  "homepage": "https://github.com/Spencer1O1/capacitor-nfc-scanner#readme"
 }
