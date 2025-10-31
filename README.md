@@ -1,6 +1,6 @@
 # nfc-tools
 
-A plugin to scan NFC tags
+A plugin to scan, read, and write to NFC tags with NDEF data
 
 ## Install
 
